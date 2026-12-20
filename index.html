@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Surprise 🎄</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #17452e 0%, #092719 45%, #03130d 100%);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snow span {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: .8;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%, #ffe6a1, transparent),
+    radial-gradient(2px 2px at 80% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 40% 75%, #ffdf91, transparent);
+  background-size: 180px 180px;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 20px;
+}
+
+h1 {
+  font-size: clamp(29px, 6vw, 48px);
+  color: #ffe4a0;
+  text-shadow: 0 0 25px #e6a83c;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #d3e9d8;
+  margin-bottom: 55px;
+}
+
+.chest {
+  position: relative;
+  width: 190px;
+  height: 155px;
+  margin: 0 auto 30px;
+  cursor: pointer;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 25px #e9ae43);
+  transition: opacity .6s, transform .8s, filter .4s;
+}
+
+.chest:hover {
+  filter: drop-shadow(0 0 45px #ffd36d);
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.base {
+  position: absolute;
+  bottom: 0;
+  width: 190px;
+  height: 105px;
+  background: linear-gradient(135deg,#bd3029,#741515);
+  border: 4px solid #e8b64e;
+  border-radius: 12px 12px 25px 25px;
+  box-shadow: inset 0 0 25px #ffbf4b;
+}
+
+.lid {
+  position: absolute;
+  top: 13px;
+  left: 0;
+  width: 190px;
+  height: 65px;
+  background: linear-gradient(135deg,#ed5140,#9c1b19);
+  border: 4px solid #ffdb78;
+  border-radius: 35px 35px 8px 8px;
+  transform-origin: left bottom;
+  transition: transform 1s cubic-bezier(.2,.8,.2,1);
+  z-index: 3;
+}
+
+.ribbon {
+  position: absolute;
+  width: 25px;
+  height: 100%;
+  left: 82px;
+  top: 0;
+  background: linear-gradient(90deg,#f9df8b,#d99b28,#ffdf87);
+  z-index: 2;
+}
+
+.lock {
+  position: absolute;
+  top: 65px;
+  left: 76px;
+  width: 38px;
+  height: 43px;
+  background: linear-gradient(135deg,#fff1a8,#d69b29);
+  border: 3px solid #fff0a0;
+  border-radius: 8px;
+  z-index: 4;
+}
+
+.chest.open .lid {
+  transform: rotate(-115deg);
+}
+
+.chest.open .lock {
+  opacity: 0;
+}
+
+.chest.disappear {
+  opacity: 0;
+  transform: scale(0) rotate(25deg);
+  pointer-events: none;
+}
+
+.hint {
+  color: #ffdf91;
+  font-size: 14px;
+  letter-spacing: 3px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .45; }
+}
+
+.reward {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(350px, 90vw);
+  opacity: 0;
+  transform: translate(-50%,-40%) scale(.6);
+  pointer-events: none;
+  transition: opacity .8s, transform .8s;
+}
+
+.reward.show {
+  opacity: 1;
+  transform: translate(-50%,-50%) scale(1);
+  pointer-events: auto;
+}
+
+.card {
+  padding: 28px 22px;
+  background:
+    linear-gradient(145deg,#172e4d,#0a1429);
+  border: 2px solid #dcb653;
+  border-radius: 22px;
+  box-shadow:
+    0 0 35px #e8b64e66,
+    inset 0 0 25px #31547b;
+}
+
+.steam {
+  font-size: 32px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 15px #65baff;
+}
+
+.card p {
+  color: #f2dfb2;
+  line-height: 1.6;
+}
+
+.gift-icon {
+  font-size: 55px;
+  margin: 12px;
+  animation: float 2s infinite;
+}
+
+.card button {
+  background: linear-gradient(90deg,#b52828,#e5a839);
+  border: 1px solid #ffdc83;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.card button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #e9b64e;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.footer {
+  position: fixed;
+  bottom: 20px;
+  width: 100%;
+  color: #a9c5ae;
+  font-size: 12px;
+  letter-spacing: 2px;
+  z-index: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="snow" id="snow"></div>
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+  <h1>🎄 Merry Christmas! 🎄</h1>
+  <div class="subtitle">
+    Idén a Mikulás valami különlegeset hozott neked...
+  </div>
+
+  <div class="chest" id="chest" onclick="openChest()">
+    <div class="base">
+      <div class="ribbon"></div>
+    </div>
+    <div class="lid">
+      <div class="ribbon"></div>
+    </div>
+    <div class="lock"></div>
+  </div>
+
+  <div class="hint" id="hint">
+    ✨ KATTINTS AZ AJÁNDÉKRA ✨
+  </div>
+
+  <div class="reward" id="reward">
+    <div class="card">
+      <div class="gift-icon">🎁</div>
+      <div class="steam">STEAM GIFT</div>
+      <p>
+        🎅 Ho-ho-hó!<br>
+        Boldog karácsonyt!<br>
+        Remélem, örülsz az ajándékodnak!
+      </p>
+      <p style="font-size:13px">
+        Az igazi meglepetésed már vár rád!
+      </p>
+      <button onclick="showMessage()">
+        🎮 AJÁNDÉK ÁTVÉTELE
+      </button>
+      <p id="message" style="color:#ffe19b;font-size:13px"></p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">❄ MERRY CHRISTMAS • 2026 ❄</div>
+
+<script>
+
+// Hóesés
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 65; i++) {
+  const flake = document.createElement("span");
+  flake.textContent = "❄";
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (Math.random() * 12 + 8) + "px";
+  flake.style.animationDuration = (Math.random() * 8 + 5) + "s";
+  flake.style.animationDelay = (Math.random() * 8) + "s";
+  snow.appendChild(flake);
+}
+
+let opened = false;
+
+function openChest() {
+  if (opened) return;
+  opened = true;
+
+  const chest = document.getElementById("chest");
+  const reward = document.getElementById("reward");
+
+  chest.classList.add("open");
+
+  document.getElementById("hint").textContent =
+    "✨ A KARÁCSONYI VARÁZSLAT! ✨";
+
+  setTimeout(() => {
+    confetti();
+
+    chest.classList.add("disappear");
+
+    setTimeout(() => {
+      chest.style.display = "none";
+      reward.classList.add("show");
+    }, 650);
+
+  }, 900);
+}
+
+// Konfetti
+function confetti() {
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+
+  let pieces = Array.from({length:180}, () => ({
+    x: Math.random() * canvas.width,
+    y: -Math.random() * canvas.height,
+    size: Math.random() * 8 + 3,
+    speed: Math.random() * 5 + 2,
+    color: ["#ffd76b","#ffffff","#e94242","#55c987"][Math.floor(Math.random()*4)]
+  }));
+
+  let frames = 0;
+
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    pieces.forEach(p => {
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x,p.y,p.size,p.size);
+      p.y += p.speed;
+      p.x += Math.sin(p.y/30);
+    });
+
+    if (++frames < 250) {
+      requestAnimationFrame(draw);
+    } else {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+  }
+
+  draw();
+}
+
+// Külön Messengerben érkező ajándék
+function showMessage() {
+  document.getElementById("message").textContent =
+    "🎄 Nézd meg az emailben küldött üzenetemet! ❤️";
+}
+
+</script>
+
+</body>
+</html>
